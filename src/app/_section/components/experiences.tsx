@@ -95,12 +95,12 @@ export default function Experiences() {
       employmentType: "Fulltime",
       experiences: [
         {
-          title: "Illustrator & Graphic Designer",
+          title: "Web Designer",
           description: `
-        <p>✓ Develop visually compelling designs for apparel and accessories that align with the brand's image and target market, considering factors such as color, silhouette, and fabric selection.</p>
-        <p>✓ Collaborate closely with the design team to brainstorm and conceptualize new collections, providing input on trends, themes, and design directions.</p>
-        <p>✓ Research and source innovative materials, trims, and embellishments that enhance the quality and aesthetic appeal of the brand's products.</p>
-        <p>✓ Participate in fittings and garment evaluations, offering feedback on fit, construction, and overall design integrity to achieve desired aesthetic and performance standards.</p>
+        <p>✓ Assisted the design and web team in creating visually appealing marketing pages and e-commerce interfaces that align with the brand’s image and audience.</p>
+        <p>✓ Supported the creation of digital assets such as banners, hero sections, and product highlights using Figma and Adobe tools.</p>
+        <p>✓ Helped translate design mockups into responsive HTML/CSS prototypes for internal review.</p>
+        <p>✓ Collaborated with the creative team to ensure brand consistency across digital materials, including fonts, colors, and layout systems.</p>
         `,
           startDate: "Dec 2019",
           endDate: "Nov 2020",
