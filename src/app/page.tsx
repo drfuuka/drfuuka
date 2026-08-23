@@ -1,20 +1,17 @@
-import AboutMeSection from "./_section/about-me-section";
-import FooterSection from "./_section/footer-section";
-import HeroSection from "./_section/hero-section";
-import MyWorksSection from "./_section/my-works-section";
+import { Hero } from "./_sections/hero";
+import { SelectedWork } from "./_sections/selected-work";
+import { Experience } from "./_sections/experience";
+import { Practice } from "./_sections/practice";
+import { Contact } from "./_sections/contact";
 
 export default function Home() {
   return (
     <>
-      <HeroSection />
-      <AboutMeSection />
-
-      <div className="px-6 md:px-3 lg:px-64 ">
-        <hr className="dark:opacity-10" />
-      </div>
-
-      {/* <MyWorksSection /> */}
-      <FooterSection />
+      <Hero />
+      <SelectedWork />
+      <Experience />
+      <Practice />
+      <Contact />
     </>
   );
 }
