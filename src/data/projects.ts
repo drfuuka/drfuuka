@@ -4,6 +4,11 @@ export type Gallery = {
   description?: string;
 };
 
+export type ProjectLink = {
+  label: string;
+  href: string;
+};
+
 export type Project = {
   id: string;
   name: string;
@@ -16,9 +21,61 @@ export type Project = {
   featured: boolean;
   galleries: Gallery[];
   stack: string[];
+  links?: ProjectLink[];
 };
 
 export const projects: Project[] = [
+  {
+    id: "finnel",
+    name: "Finnel",
+    tagline: "An AI-first personal finance operating system",
+    description:
+      "A product I designed, built and shipped end to end — 19 feature modules across wallets, budgets, debt, goals, recurring transactions and an AI financial assistant. Built as a monorepo: Next.js 15 on the front, a standalone Hono API on Bun behind it, Drizzle over Postgres, with field-level encryption and 104 migrations as the schema source of truth. The hardest surfaces were cross-currency balance resolution and an AI gatekeeper that has to refuse confidently rather than hallucinate about someone's money.",
+    role: "Founder & Principal Engineer",
+    company: "Independent",
+    period: "Jun 2026 — Present",
+    year: "2026",
+    featured: true,
+    galleries: [
+      {
+        title: "Landing",
+        description:
+          "The public face of the product — positioning, live demo dashboard and bilingual copy, built to explain the value before asking for a signup.",
+        url: "/assets/project-galleries/finnel-hero.jpeg",
+      },
+      {
+        title: "Lumine — Natural Language Capture",
+        description:
+          "Type a transaction the way you'd text it. Lumine parses amount, wallet, category and date in Indonesian or English, then shows the draft for confirmation before anything is written.",
+        url: "/assets/project-galleries/finnel-ai.jpeg",
+      },
+      {
+        title: "Offline-First Delivery",
+        description:
+          "A PWA that opens cached data with no signal and queues new entries until the connection returns — optimistic writes reconciled on reconnect.",
+        url: "/assets/project-galleries/finnel-performance.jpeg",
+      },
+      {
+        title: "Capture to Insight",
+        description:
+          "The three-step loop the product is organised around: log in seconds, see every wallet and budget in one view, then read the patterns back.",
+        url: "/assets/project-galleries/finnel-how.jpeg",
+      },
+    ],
+    stack: [
+      "Next.js 15",
+      "React 19",
+      "TypeScript",
+      "Hono",
+      "Bun",
+      "Drizzle ORM",
+      "PostgreSQL",
+      "Tailwind CSS",
+      "OpenAI",
+      "PWA",
+    ],
+    links: [{ label: "Live", href: "https://finnel.cloud" }],
+  },
   {
     id: "gafi",
     name: "GAFI",

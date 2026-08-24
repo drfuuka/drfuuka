@@ -8,7 +8,12 @@ import { flushSync } from "react-dom";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Lightbox } from "@/components/ui/lightbox";
-import { archiveProjects, featuredProjects, type Gallery } from "@/data/projects";
+import {
+  archiveProjects,
+  featuredProjects,
+  type Gallery,
+  type ProjectLink,
+} from "@/data/projects";
 import { cn } from "@/lib/cn";
 import { setTransitionName, startViewTransition } from "@/lib/view-transition";
 
@@ -201,20 +206,27 @@ export function SelectedWork() {
                     ))}
                   </ul>
 
-                  {hasGallery ? (
-                    <button
-                      type="button"
-                      onClick={() => openLightbox(project.galleries, 0, null)}
-                      className="group/btn mt-8 flex items-center gap-2 font-mono text-eyebrow uppercase text-bone transition-colors duration-300 hover:text-brass"
-                    >
-                      View {project.galleries.length} frame
-                      {project.galleries.length > 1 ? "s" : ""}
-                      <ArrowUpRight
-                        size={14}
-                        strokeWidth={1.5}
-                        className="transition-transform duration-300 ease-editorial group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
-                      />
-                    </button>
+                  {hasGallery || project.links?.length ? (
+                    <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+                      {hasGallery ? (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            openLightbox(project.galleries, 0, null)
+                          }
+                          className="group/btn flex items-center gap-2 font-mono text-eyebrow uppercase text-bone transition-colors duration-300 hover:text-brass"
+                        >
+                          View {project.galleries.length} frame
+                          {project.galleries.length > 1 ? "s" : ""}
+                          <ArrowUpRight
+                            size={14}
+                            strokeWidth={1.5}
+                            className="transition-transform duration-300 ease-editorial group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                          />
+                        </button>
+                      ) : null}
+                      <ProjectLinks links={project.links} name={project.name} />
+                    </div>
                   ) : null}
                 </Reveal>
               </div>
@@ -233,6 +245,39 @@ export function SelectedWork() {
         onNavigate={(index) => setLightbox((prev) => ({ ...prev, index }))}
       />
     </section>
+  );
+}
+
+function ProjectLinks({
+  links,
+  name,
+}: {
+  links?: ProjectLink[];
+  name: string;
+}) {
+  if (!links?.length) return null;
+
+  return (
+    <>
+      {links.map((link) => (
+        <a
+          key={link.href}
+          href={link.href}
+          target="_blank"
+          rel="noreferrer"
+          data-cursor={link.label}
+          aria-label={`${name} — ${link.label}`}
+          className="group/link flex items-center gap-2 font-mono text-eyebrow uppercase text-bone transition-colors duration-300 hover:text-brass"
+        >
+          {link.label}
+          <ArrowUpRight
+            size={14}
+            strokeWidth={1.5}
+            className="transition-transform duration-300 ease-editorial group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+          />
+        </a>
+      ))}
+    </>
   );
 }
 
@@ -330,8 +375,20 @@ function Archive() {
               <span className="col-span-4 hidden text-sm text-bone-dim md:block md:col-span-4">
                 {project.tagline}
               </span>
-              <span className="col-span-4 text-right font-mono text-xs text-bone-faint md:col-span-3">
+              <span className="col-span-4 flex items-baseline justify-end gap-3 text-right font-mono text-xs text-bone-faint md:col-span-3">
                 {project.year}
+                {project.links?.length ? (
+                  <a
+                    href={project.links[0].href}
+                    target="_blank"
+                    rel="noreferrer"
+                    data-cursor={project.links[0].label}
+                    aria-label={`${project.name} — ${project.links[0].label}`}
+                    className="text-bone-faint transition-colors duration-300 hover:text-brass"
+                  >
+                    <ArrowUpRight size={13} strokeWidth={1.5} />
+                  </a>
+                ) : null}
               </span>
             </div>
           </Reveal>
