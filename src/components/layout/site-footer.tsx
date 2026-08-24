@@ -9,7 +9,7 @@ export function SiteFooter() {
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-6">
             <a
-              href="#top"
+              href="/#top"
               data-cursor="Top"
               className="group inline-flex flex-col"
             >
