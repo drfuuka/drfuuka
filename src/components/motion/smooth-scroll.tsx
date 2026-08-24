@@ -38,11 +38,15 @@ export function SmoothScroll() {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey) return;
 
       const anchor = (e.target as HTMLElement)?.closest<HTMLAnchorElement>(
-        'a[href^="#"]'
+        'a[href*="#"]'
       );
-      if (!anchor) return;
+      if (!anchor || anchor.target === "_blank") return;
 
-      const hash = anchor.getAttribute("href");
+      // Only hijack links pointing at a hash on the page we are already on.
+      // Cross-page hashes (e.g. "/#work" from the 404) must navigate normally.
+      if (anchor.pathname !== window.location.pathname) return;
+
+      const hash = anchor.hash;
       if (!hash || hash === "#") return;
 
       const el = document.querySelector<HTMLElement>(hash);

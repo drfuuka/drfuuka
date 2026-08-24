@@ -16,6 +16,7 @@ export function ScrollRail() {
   const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
   const [active, setActive] = useState("top");
   const [mounted, setMounted] = useState(false);
+  const [hasSections, setHasSections] = useState(false);
 
   useEffect(() => setMounted(true), []);
 
@@ -23,6 +24,8 @@ export function ScrollRail() {
     const els = marks
       .map((m) => document.getElementById(m.id))
       .filter(Boolean) as HTMLElement[];
+
+    setHasSections(els.length > 0);
 
     const obs = new IntersectionObserver(
       (entries) => {
@@ -37,7 +40,7 @@ export function ScrollRail() {
     return () => obs.disconnect();
   }, []);
 
-  if (!mounted) return null;
+  if (!mounted || !hasSections) return null;
 
   return (
     <div
@@ -56,7 +59,7 @@ export function ScrollRail() {
         return (
           <a
             key={m.id}
-            href={`#${m.id}`}
+            href={`/#${m.id}`}
             className="pointer-events-auto group flex items-center gap-2.5"
           >
             <span

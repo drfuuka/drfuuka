@@ -7,10 +7,10 @@ import { Magnetic } from "@/components/motion/magnetic";
 import { profile } from "@/data/profile";
 
 const nav = [
-  { label: "Work", href: "#work" },
-  { label: "Experience", href: "#experience" },
-  { label: "Practice", href: "#practice" },
-  { label: "Contact", href: "#contact" },
+  { label: "Work", href: "/#work" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Practice", href: "/#practice" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export function SiteHeader() {
@@ -35,7 +35,7 @@ export function SiteHeader() {
       >
         <div className="shell flex items-center justify-between py-5">
           <a
-            href="#top"
+            href="/#top"
             className="group flex items-baseline gap-3"
             aria-label={profile.name}
           >
