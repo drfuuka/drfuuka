@@ -8,7 +8,7 @@ import { ScrollRail } from "@/components/layout/scroll-rail";
 import { Cursor } from "@/components/motion/cursor";
 import { Intro } from "@/components/motion/intro";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
-import { profile } from "@/data/profile";
+import { profile, siteUrl } from "@/data/profile";
 
 const display = Instrument_Serif({
   weight: "400",
@@ -28,8 +28,6 @@ const mono = JetBrains_Mono({
   variable: "--font-mono",
   display: "swap",
 });
-
-const siteUrl = "https://drfuuka.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

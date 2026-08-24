@@ -1,3 +1,5 @@
+export const siteUrl = "https://drfuuka.vercel.app";
+
 export const profile = {
   name: "Michael Al Furqon Akram",
   shortName: "Michael",
