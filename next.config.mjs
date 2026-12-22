@@ -1,18 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "i.pinimg.com",
-        port: "",
-      },
-      {
-        protocol: "https",
-        hostname: "media.licdn.com",
-        port: "",
-      },
-    ],
+    // The artwork is already WebP; re-encoding to AVIF costs seconds on a cold cache.
+    formats: ["image/webp"],
+    qualities: [75, 85],
+    minimumCacheTTL: 60 * 60 * 24 * 30,
   },
 };
 
