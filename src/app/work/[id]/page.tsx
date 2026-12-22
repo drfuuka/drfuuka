@@ -7,7 +7,7 @@ import { MonsterLadder } from "@/components/game/monster-ladder";
 import { caseStudies } from "@/data/projects";
 import { profile } from "@/data/profile";
 
-type Props = { params: { id: string } };
+type Props = { params: Promise<{ id: string }> };
 
 export const dynamicParams = false;
 
@@ -15,14 +15,16 @@ export function generateStaticParams() {
   return caseStudies.map(({ id }) => ({ id }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-  const project = caseStudies.find((p) => p.id === params.id);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+  const project = caseStudies.find((p) => p.id === id);
   if (!project) return {};
   return { title: project.name, description: project.tagline };
 }
 
-export default function CaseStudy({ params }: Props) {
-  const index = caseStudies.findIndex((p) => p.id === params.id);
+export default async function CaseStudy({ params }: Props) {
+  const { id } = await params;
+  const index = caseStudies.findIndex((p) => p.id === id);
   const project = caseStudies[index];
   if (!project) notFound();
 

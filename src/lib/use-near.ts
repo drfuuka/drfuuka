@@ -6,7 +6,7 @@ import { useEffect, useState, type RefObject } from "react";
  * Images clipped down to nothing never count as visible, so the browser's own
  * lazy loading skips them for good. Anything revealed by a wipe needs this.
  */
-export function useNear(ref: RefObject<Element>, margin = "150% 0px") {
+export function useNear(ref: RefObject<Element | null>, margin = "150% 0px") {
   const [near, setNear] = useState(false);
 
   useEffect(() => {

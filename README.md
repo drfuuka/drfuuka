@@ -12,7 +12,7 @@ build a 3D scene by scrolling, merge monsters, type a transaction.
 
 | Layer     | Choice                                   |
 | --------- | ---------------------------------------- |
-| Framework | Next.js 14 (App Router)                  |
+| Framework | Next.js 15 (App Router)                  |
 | Language  | TypeScript                               |
 | Styling   | Tailwind CSS                             |
 | Motion    | Canvas 2D and CSS, no animation library  |
