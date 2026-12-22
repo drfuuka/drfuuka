@@ -1,39 +1,21 @@
 import "@/styles/global.css";
 
 import type { Metadata } from "next";
-import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
-import { SiteHeader } from "@/components/layout/site-header";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { ScrollRail } from "@/components/layout/scroll-rail";
-import { Cursor } from "@/components/motion/cursor";
-import { Intro } from "@/components/motion/intro";
-import { SmoothScroll } from "@/components/motion/smooth-scroll";
+import { Archivo } from "next/font/google";
 import { profile, siteUrl } from "@/data/profile";
 
-const display = Instrument_Serif({
-  weight: "400",
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const sans = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${profile.name} — ${profile.role}`,
-    template: `%s — ${profile.shortName}`,
+    default: `${profile.name}, ${profile.role}`,
+    template: `%s, ${profile.shortName}`,
   },
   description: profile.statement,
   applicationName: profile.name,
@@ -47,10 +29,12 @@ export const metadata: Metadata = {
     "Next.js",
     "React Native",
     "Laravel",
+    "3D animation",
+    "Roblox developer",
     "Jakarta",
   ],
   openGraph: {
-    title: `${profile.name} — ${profile.role}`,
+    title: `${profile.name}, ${profile.role}`,
     description: profile.statement,
     url: siteUrl,
     siteName: profile.name,
@@ -59,7 +43,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.name} — ${profile.role}`,
+    title: `${profile.name}, ${profile.role}`,
     description: profile.statement,
   },
   robots: {
@@ -73,27 +57,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  themeColor: "#0A0A0B",
-  colorScheme: "dark" as const,
+  themeColor: "#FFC629",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${display.variable} ${sans.variable} ${mono.variable} dark`}
-    >
-      <body className="grain">
-        <Intro />
-        <SmoothScroll />
-        <Cursor />
-        <ScrollRail />
-        <SiteHeader />
-        <main>{children}</main>
-        <SiteFooter />
-      </body>
+    <html lang="en" className={archivo.variable}>
+      <body>{children}</body>
     </html>
   );
 }

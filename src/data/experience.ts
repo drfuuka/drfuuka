@@ -8,15 +8,45 @@ export type Role = {
 export type Experience = {
   company: string;
   client?: string;
-  location: string;
-  locationType: string;
-  employmentType: string;
+  location?: string;
+  locationType?: string;
+  employmentType?: string;
   roles: Role[];
 };
 
 export const experiences: Experience[] = [
   {
-    company: "Barito Technologies Group",
+    company: "NTT DATA",
+    roles: [
+      {
+        title: "Frontend Developer",
+        startDate: "Apr 2026",
+        endDate: "Present",
+        highlights: [
+          "Build and maintain enterprise web applications.",
+          "Translate complex business requirements into reliable, user-friendly interfaces.",
+          "Own state management, API integration and performance optimization within a scalable frontend architecture.",
+        ],
+      },
+    ],
+  },
+  {
+    company: "Rey.id",
+    roles: [
+      {
+        title: "Frontend Developer",
+        startDate: "Oct 2025",
+        endDate: "Apr 2026",
+        highlights: [
+          "Built and maintained web applications in the healthcare domain, focused on internal tools and operational dashboards.",
+          "Translated complex business and medical workflows into reliable, user-friendly interfaces.",
+          "Handled state management, API integration and performance optimization within a scalable frontend architecture.",
+        ],
+      },
+    ],
+  },
+  {
+    company: "Barito Integra Technology",
     client: "Prudential",
     location: "Jakarta Selatan, Indonesia",
     locationType: "Hybrid",
@@ -25,15 +55,15 @@ export const experiences: Experience[] = [
       {
         title: "Frontend Developer",
         startDate: "Jun 2024",
-        endDate: "Present",
+        endDate: "Oct 2025",
         highlights: [
-          "Ship a React Native codebase to iOS and Android from one source, holding behaviour and visual parity across both platforms.",
-          "Build mobile interfaces that stay responsive under real device constraints, leaning on the component layer instead of one-off patches.",
-          "Own state architecture with Redux and Context, keeping data flow predictable as feature surface grows.",
-          "Integrate the client with RESTful services and backend systems, including synchronisation and real-time updates.",
-          "Cover behaviour with unit, integration and end-to-end tests in Jest and React Native Testing Library.",
-          "Review code against React Native practice and maintain the team's quality bar.",
-          "Write documentation that serves both engineers and end users.",
+          "Shipped a React Native codebase to iOS and Android from one source, holding behaviour and visual parity across both platforms.",
+          "Built mobile interfaces that stayed responsive under real device constraints, leaning on the component layer instead of one-off patches.",
+          "Owned state architecture with Redux and Context, keeping data flow predictable as feature surface grew.",
+          "Integrated the client with RESTful services and backend systems, including synchronisation and real-time updates.",
+          "Covered behaviour with unit, integration and end-to-end tests in Jest and React Native Testing Library.",
+          "Reviewed code against React Native practice and maintained the team's quality bar.",
+          "Wrote documentation that served both engineers and end users.",
         ],
       },
     ],
@@ -107,6 +137,17 @@ export const experiences: Experience[] = [
           "Translated mockups into responsive HTML/CSS prototypes for internal review.",
           "Held brand consistency across type, colour and layout systems.",
         ],
+      },
+    ],
+  },
+  {
+    company: "Ginga ID",
+    roles: [
+      {
+        title: "Junior Web Designer",
+        startDate: "Apr 2019",
+        endDate: "Oct 2019",
+        highlights: ["Created and managed website designs."],
       },
     ],
   },

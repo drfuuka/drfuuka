@@ -12,11 +12,11 @@ export const profile = {
   cv: "/files/main_cv.pdf",
   since: 2019,
   statement:
-    "I build software that holds up in production — interfaces people trust, systems that survive scale, and codebases the next engineer can actually read.",
+    "Software engineer in Jakarta. Enterprise apps by day. After hours, animated films, the studio software that makes them, a monster game and a finance app.",
   bio: [
-    "Six years of shipping product across web and mobile — from point-of-sale systems tracking stock down to the milligram, to insurance apps running on both iOS and Android for a multinational.",
+    "Seven years of shipping product across web and mobile, from point-of-sale systems tracking stock down to the milligram, to insurance apps running on both iOS and Android for a multinational.",
     "I care about the parts users never see: state that stays predictable, APIs that fail loudly, and documentation that saves someone a week. Craft is not decoration, it is the thing that makes software last.",
-    "Currently building at Barito Technologies Group, embedded with Prudential.",
+    "Currently a Frontend Developer at NTT DATA, building enterprise web applications.",
   ],
   availability: "Open to selected work",
   keywords: [
